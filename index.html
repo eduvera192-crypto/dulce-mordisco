@@ -31,7 +31,12 @@ function confirmFlavor(value, scroll = false) {
   selectFlavor(value);
   selectionFlavor.textContent = 'Sabor elegido: ' + value;
   scrollAfterSelection = scroll;
-  selectionDialog.showModal();
+  feedback.textContent = 'Producto seleccionado con éxito. Sabor elegido: ' + value + '.';
+  if (typeof selectionDialog.showModal === 'function') {
+    selectionDialog.showModal();
+  } else if (scroll) {
+    document.querySelector('#comunidad').scrollIntoView({behavior: 'smooth'});
+  }
 }
 document.querySelectorAll('[data-vote]').forEach(button => {
   button.onclick = () => confirmFlavor(button.dataset.vote);
